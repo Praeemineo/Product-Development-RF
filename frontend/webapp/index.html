@@ -7,7 +7,7 @@
   
   <script
     id="sap-ui-bootstrap"
-    src="https://sdk.openui5.org/resources/sap-ui-core.js"
+    src="https://openui5.hana.ondemand.com/1.120.1/resources/sap-ui-core.js"
     data-sap-ui-theme="sap_horizon"
     data-sap-ui-libs="sap.m,sap.ui.core,sap.ui.layout"
     data-sap-ui-resourceroots='{
@@ -16,24 +16,27 @@
     data-sap-ui-compatVersion="edge"
     data-sap-ui-async="true"
     data-sap-ui-frameOptions="trusted"
+    data-sap-ui-language="en"
   ></script>
 
   <script>
-    sap.ui.getCore().attachInit(function () {
-      sap.ui.require([
-        "sap/m/Shell",
-        "com/rfplatform/inventory/Component"
-      ], function (Shell, Component) {
-        new Shell({
-          app: new sap.ui.core.ComponentContainer({
-            name: "com.rfplatform.inventory",
-            settings: {
-              id: "rfplatform"
-            },
-            async: true
-          }),
-          appWidthLimited: false
-        }).placeAt("content");
+    sap.ui.require(["sap/ui/core/Core"], function(Core) {
+      Core.ready(function() {
+        sap.ui.require([
+          "sap/m/Shell",
+          "com/rfplatform/inventory/Component"
+        ], function (Shell, Component) {
+          new Shell({
+            app: new sap.ui.core.ComponentContainer({
+              name: "com.rfplatform.inventory",
+              settings: {
+                id: "rfplatform"
+              },
+              async: true
+            }),
+            appWidthLimited: false
+          }).placeAt("content");
+        });
       });
     });
   </script>
