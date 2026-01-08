@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RF Inventory Management Platform</title>
+  
+  <script
+    id="sap-ui-bootstrap"
+    src="https://sdk.openui5.org/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m,sap.ui.core,sap.ui.layout"
+    data-sap-ui-resourceroots='{
+      "com.rfplatform.inventory": "./"
+    }'
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-async="true"
+    data-sap-ui-frameOptions="trusted"
+  ></script>
+
+  <script>
+    sap.ui.getCore().attachInit(function () {
+      sap.ui.require([
+        "sap/m/Shell",
+        "com/rfplatform/inventory/Component"
+      ], function (Shell, Component) {
+        new Shell({
+          app: new sap.ui.core.ComponentContainer({
+            name: "com.rfplatform.inventory",
+            settings: {
+              id: "rfplatform"
+            },
+            async: true
+          }),
+          appWidthLimited: false
+        }).placeAt("content");
+      });
+    });
+  </script>
+
+  <style>
+    html, body, #content {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* RF Screen specific styling */
+    .rfScreenContainer {
+      background-color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .rfScreenHeader {
+      background-color: #0854a0;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .rfInputField {
+      margin: 8px 0;
+      background-color: #ffffcc;
+    }
+
+    .rfDisplayField {
+      margin: 8px 0;
+      background-color: #e8e8e8;
+    }
+
+    .rfFunctionBar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #d9d9d9;
+      padding: 8px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rfFunctionKey {
+      min-width: 80px;
+      background-color: #a8a8ff;
+      border: 1px solid #7878c8;
+    }
+
+    /* SAP Logo styling */
+    .sapLogo {
+      background-color: #0854a0;
+      color: white;
+      padding: 8px 16px;
+      font-size: 20px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body class="sapUiBody" id="content">
+</body>
+</html>

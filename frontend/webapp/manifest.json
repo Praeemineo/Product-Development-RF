@@ -1,0 +1,100 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "com.rfplatform.inventory",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "rfAPI": {
+        "uri": "/api/",
+        "type": "JSON"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.rfplatform.inventory.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.rfplatform.inventory.i18n.i18n"
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.rfplatform.inventory.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide"
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "login",
+          "target": "login"
+        },
+        {
+          "pattern": "menu",
+          "name": "menu",
+          "target": "menu"
+        },
+        {
+          "pattern": "rfscreen",
+          "name": "rfscreen",
+          "target": "rfscreen"
+        },
+        {
+          "pattern": "admin",
+          "name": "admin",
+          "target": "admin"
+        }
+      ],
+      "targets": {
+        "login": {
+          "viewName": "Login",
+          "viewLevel": 1
+        },
+        "menu": {
+          "viewName": "Menu",
+          "viewLevel": 2
+        },
+        "rfscreen": {
+          "viewName": "RFScreen",
+          "viewLevel": 3
+        },
+        "admin": {
+          "viewName": "Admin",
+          "viewLevel": 2
+        }
+      }
+    }
+  }
+}
