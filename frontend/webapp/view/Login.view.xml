@@ -1,0 +1,99 @@
+<mvc:View
+  controllerName="com.rfplatform.inventory.controller.Login"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form">
+  
+  <Page
+    title="RF Inventory Management"
+    class="sapUiContentPadding">
+    
+    <content>
+      <l:VerticalLayout
+        width="100%"
+        class="sapUiContentPadding">
+        
+        <!-- SAP Logo -->
+        <l:HorizontalLayout
+          class="sapUiSmallMarginBottom"
+          width="100%"
+          justifyContent="Center">
+          <VBox
+            alignItems="Center"
+            class="sapUiMediumMarginBottom">
+            <HBox class="sapLogo">
+              <Text text="SAP" />
+            </HBox>
+          </VBox>
+        </l:HorizontalLayout>
+
+        <!-- Login Form -->
+        <f:SimpleForm
+          id="loginForm"
+          editable="true"
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4"
+          labelSpanL="4"
+          labelSpanM="12"
+          labelSpanS="12"
+          adjustLabelSpan="false"
+          emptySpanXL="0"
+          emptySpanL="0"
+          emptySpanM="0"
+          emptySpanS="0"
+          columnsXL="1"
+          columnsL="1"
+          columnsM="1"
+          singleContainerFullSize="false">
+          
+          <f:content>
+            <Label text="Username" required="true" />
+            <Input
+              id="usernameInput"
+              value="{/username}"
+              placeholder="Enter username"
+              submit="onLogin" />
+            
+            <Label text="Password" required="true" />
+            <Input
+              id="passwordInput"
+              type="Password"
+              value="{/password}"
+              placeholder="Enter password"
+              submit="onLogin" />
+          </f:content>
+        </f:SimpleForm>
+
+        <!-- Login Button -->
+        <Button
+          text="Login"
+          type="Emphasized"
+          press="onLogin"
+          class="sapUiSmallMarginTop"
+          width="100%" />
+
+        <!-- Message Strip -->
+        <MessageStrip
+          id="loginMessage"
+          visible="false"
+          showIcon="true"
+          class="sapUiSmallMarginTop" />
+
+        <!-- Info Text -->
+        <Text
+          text="Default credentials: admin / admin123"
+          class="sapUiTinyMarginTop"
+          textAlign="Center" />
+      </l:VerticalLayout>
+    </content>
+
+    <!-- Function Bar -->
+    <footer>
+      <Toolbar class="rfFunctionBar">
+        <ToolbarSpacer />
+        <Button text="F8 Exit" class="rfFunctionKey" press="onExit" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>
