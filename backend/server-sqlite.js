@@ -25,15 +25,8 @@ app.use(cors({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// Session Management with SQLite store
+// Session Management with memory store (simple for demo)
 app.use(session({
-  store: new SqliteStore({
-    client: db,
-    expired: {
-      clear: true,
-      intervalMs: 900000 // 15 minutes
-    }
-  }),
   secret: process.env.SESSION_SECRET || 'rf-platform-secret',
   resave: false,
   saveUninitialized: false,
