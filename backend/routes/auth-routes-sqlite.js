@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
-const { query } = require('../database/connection');
+const { query } = require('../database/connection-sqlite');
 
 /**
  * POST /api/auth/login
@@ -19,8 +19,8 @@ router.post('/login', async (req, res) => {
     }
 
     // Get user from database
-    const result = await query(
-      'SELECT user_id, username, password_hash, full_name, role, active FROM rf_users WHERE username = $1',
+    const result = query(
+      'SELECT user_id, username, password_hash, full_name, role, active FROM rf_users WHERE username = ?',
       [username]
     );
 

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const adminService = require('../services/admin-service');
+const { query } = require('../database/connection-sqlite');
 
 // Middleware to check admin role
 const adminMiddleware = (req, res, next) => {
@@ -18,18 +18,8 @@ const adminMiddleware = (req, res, next) => {
 // Get all processes
 router.get('/processes', adminMiddleware, async (req, res) => {
   try {
-    const processes = await adminService.getAllProcesses();
-    res.json({ success: true, processes });
-  } catch (error) {
-    res.status(500).json({ error: true, message: error.message });
-  }
-});
-
-// Create new process
-router.post('/processes', adminMiddleware, async (req, res) => {
-  try {
-    const process = await adminService.createProcess(req.body);
-    res.json({ success: true, process });
+    const result = query('SELECT * FROM rf_process_master ORDER BY process_name');
+    res.json({ success: true, processes: result.rows });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -40,18 +30,11 @@ router.post('/processes', adminMiddleware, async (req, res) => {
 // Get screens for a process
 router.get('/processes/:processId/screens', adminMiddleware, async (req, res) => {
   try {
-    const screens = await adminService.getScreensByProcess(req.params.processId);
-    res.json({ success: true, screens });
-  } catch (error) {
-    res.status(500).json({ error: true, message: error.message });
-  }
-});
-
-// Create new screen
-router.post('/screens', adminMiddleware, async (req, res) => {
-  try {
-    const screen = await adminService.createScreen(req.body);
-    res.json({ success: true, screen });
+    const result = query(
+      'SELECT * FROM rf_screen_master WHERE process_id = ? ORDER BY screen_sequence',
+      [req.params.processId]
+    );
+    res.json({ success: true, screens: result.rows });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -62,18 +45,8 @@ router.post('/screens', adminMiddleware, async (req, res) => {
 // Get all fields
 router.get('/fields', adminMiddleware, async (req, res) => {
   try {
-    const fields = await adminService.getAllFields();
-    res.json({ success: true, fields });
-  } catch (error) {
-    res.status(500).json({ error: true, message: error.message });
-  }
-});
-
-// Create new field
-router.post('/fields', adminMiddleware, async (req, res) => {
-  try {
-    const field = await adminService.createField(req.body);
-    res.json({ success: true, field });
+    const result = query('SELECT * FROM rf_field_master ORDER BY label');
+    res.json({ success: true, fields: result.rows });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -84,8 +57,15 @@ router.post('/fields', adminMiddleware, async (req, res) => {
 // Get field mappings for a screen
 router.get('/screens/:screenId/fields', adminMiddleware, async (req, res) => {
   try {
-    const mappings = await adminService.getScreenFieldMappings(req.params.screenId);
-    res.json({ success: true, mappings });
+    const result = query(
+      `SELECT sfm.*, fm.label, fm.data_type, fm.input_mode
+       FROM rf_screen_field_map sfm
+       JOIN rf_field_master fm ON sfm.field_id = fm.field_id
+       WHERE sfm.screen_id = ?
+       ORDER BY sfm.sequence`,
+      [req.params.screenId]
+    );
+    res.json({ success: true, mappings: result.rows });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -94,8 +74,13 @@ router.get('/screens/:screenId/fields', adminMiddleware, async (req, res) => {
 // Add field to screen
 router.post('/screens/:screenId/fields', adminMiddleware, async (req, res) => {
   try {
-    const mapping = await adminService.addFieldToScreen(req.params.screenId, req.body);
-    res.json({ success: true, mapping });
+    const { fieldId, sequence, mandatory, defaultValue } = req.body;
+    query(
+      `INSERT INTO rf_screen_field_map (screen_id, field_id, sequence, mandatory, default_value, active)
+       VALUES (?, ?, ?, ?, ?, 1)`,
+      [req.params.screenId, fieldId, sequence, mandatory ? 1 : 0, defaultValue]
+    );
+    res.json({ success: true, message: 'Field added successfully' });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -104,18 +89,11 @@ router.post('/screens/:screenId/fields', adminMiddleware, async (req, res) => {
 // Remove field from screen (deactivate)
 router.delete('/screens/:screenId/fields/:fieldId', adminMiddleware, async (req, res) => {
   try {
-    await adminService.removeFieldFromScreen(req.params.screenId, req.params.fieldId);
+    query(
+      'UPDATE rf_screen_field_map SET active = 0 WHERE screen_id = ? AND field_id = ?',
+      [req.params.screenId, req.params.fieldId]
+    );
     res.json({ success: true, message: 'Field removed from screen' });
-  } catch (error) {
-    res.status(500).json({ error: true, message: error.message });
-  }
-});
-
-// Update field mapping
-router.put('/screen-field-map/:id', adminMiddleware, async (req, res) => {
-  try {
-    const mapping = await adminService.updateScreenFieldMapping(req.params.id, req.body);
-    res.json({ success: true, mapping });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
@@ -126,18 +104,11 @@ router.put('/screen-field-map/:id', adminMiddleware, async (req, res) => {
 // Get flow rules for a process
 router.get('/processes/:processId/flow-rules', adminMiddleware, async (req, res) => {
   try {
-    const rules = await adminService.getFlowRules(req.params.processId);
-    res.json({ success: true, rules });
-  } catch (error) {
-    res.status(500).json({ error: true, message: error.message });
-  }
-});
-
-// Create flow rule
-router.post('/flow-rules', adminMiddleware, async (req, res) => {
-  try {
-    const rule = await adminService.createFlowRule(req.body);
-    res.json({ success: true, rule });
+    const result = query(
+      'SELECT * FROM rf_flow_rules WHERE process_id = ? ORDER BY current_screen, priority DESC',
+      [req.params.processId]
+    );
+    res.json({ success: true, rules: result.rows });
   } catch (error) {
     res.status(500).json({ error: true, message: error.message });
   }
