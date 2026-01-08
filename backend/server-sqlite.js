@@ -9,7 +9,6 @@ require('dotenv').config();
 
 // Use SQLite for local development
 const { db } = require('./database/connection-sqlite');
-const SqliteStore = require('express-session-better-sqlite3')(session);
 
 const app = express();
 const PORT = process.env.PORT || 8001;
