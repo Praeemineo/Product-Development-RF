@@ -1,0 +1,48 @@
+{
+  "xsappname": "rf-platform",
+  "tenant-mode": "dedicated",
+  "description": "RF Inventory Management Platform Security",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Administrator role for RF Platform"
+    },
+    {
+      "name": "$XSAPPNAME.User",
+      "description": "User role for RF Platform"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "RFAdmin",
+      "description": "RF Platform Administrator",
+      "scope-references": [
+        "$XSAPPNAME.Admin",
+        "$XSAPPNAME.User"
+      ]
+    },
+    {
+      "name": "RFUser",
+      "description": "RF Platform User",
+      "scope-references": [
+        "$XSAPPNAME.User"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "RF_Platform_Admin",
+      "description": "RF Platform Administrators",
+      "role-template-references": [
+        "$XSAPPNAME.RFAdmin"
+      ]
+    },
+    {
+      "name": "RF_Platform_User",
+      "description": "RF Platform Users",
+      "role-template-references": [
+        "$XSAPPNAME.RFUser"
+      ]
+    }
+  ]
+}

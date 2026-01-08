@@ -1,0 +1,66 @@
+_schema-version: "3.3"
+ID: rf-platform
+version: 1.0.0
+description: RF Inventory Management Platform
+
+modules:
+  # Backend Module (Node.js)
+  - name: rf-platform-backend
+    type: nodejs
+    path: backend
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 512M
+      disk-quota: 512M
+    properties:
+      NODE_ENV: production
+    provides:
+      - name: rf-backend-api
+        properties:
+          backend-url: ${default-url}
+    requires:
+      - name: rf-postgres-db
+      - name: rf-destination
+      - name: rf-xsuaa
+
+  # Frontend Module (UI5)
+  - name: rf-platform-frontend
+    type: html5
+    path: frontend/webapp
+    parameters:
+      buildpack: staticfile_buildpack
+      memory: 256M
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+    requires:
+      - name: rf-backend-api
+        properties:
+          backend-url: ~{backend-url}
+
+resources:
+  # PostgreSQL Database
+  - name: rf-postgres-db
+    type: postgresql
+    parameters:
+      service: postgresql-db
+      service-plan: standard
+    properties:
+      database-name: rf_platform
+
+  # SAP Destination Service
+  - name: rf-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # XSUAA Authentication
+  - name: rf-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
