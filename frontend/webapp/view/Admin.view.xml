@@ -1,0 +1,220 @@
+<mvc:View
+  controllerName="com.rfplatform.inventory.controller.Admin"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout">
+  
+  <Page
+    title="RF Configuration Admin"
+    showNavButton="true"
+    navButtonPress="onNavBack">
+    
+    <content>
+      <IconTabBar
+        id="adminTabBar"
+        select="onTabSelect"
+        class="sapUiResponsiveContentPadding">
+        
+        <!-- Processes Tab -->
+        <items>
+          <IconTabFilter
+            text="Processes"
+            key="processes"
+            icon="sap-icon://process">
+            <Table
+              id="processesTable"
+              items="{admin>/processes}"
+              class="sapUiSmallMarginTop">
+              <columns>
+                <Column>
+                  <Text text="Process ID" />
+                </Column>
+                <Column>
+                  <Text text="Process Name" />
+                </Column>
+                <Column>
+                  <Text text="Movement Type" />
+                </Column>
+                <Column>
+                  <Text text="Backend Type" />
+                </Column>
+                <Column>
+                  <Text text="Active" />
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{admin>process_id}" />
+                    <Text text="{admin>process_name}" />
+                    <Text text="{admin>movement_type}" />
+                    <Text text="{admin>backend_type}" />
+                    <Text text="{admin>active}" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+
+          <!-- Fields Tab -->
+          <IconTabFilter
+            text="Fields"
+            key="fields"
+            icon="sap-icon://form">
+            <Table
+              id="fieldsTable"
+              items="{admin>/fields}"
+              class="sapUiSmallMarginTop">
+              <columns>
+                <Column>
+                  <Text text="Field ID" />
+                </Column>
+                <Column>
+                  <Text text="Label" />
+                </Column>
+                <Column>
+                  <Text text="Data Type" />
+                </Column>
+                <Column>
+                  <Text text="Input Mode" />
+                </Column>
+                <Column>
+                  <Text text="Length" />
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{admin>field_id}" />
+                    <Text text="{admin>label}" />
+                    <Text text="{admin>data_type}" />
+                    <Text text="{admin>input_mode}" />
+                    <Text text="{admin>length}" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+            <Button
+              text="Add New Field"
+              type="Emphasized"
+              press="onAddField"
+              class="sapUiSmallMarginTop" />
+          </IconTabFilter>
+
+          <!-- Screen Configuration Tab -->
+          <IconTabFilter
+            text="Screen Config"
+            key="screens"
+            icon="sap-icon://ui-notifications">
+            <VBox class="sapUiSmallMarginTop">
+              <Label text="Select Process:" />
+              <Select
+                id="processSelect"
+                items="{admin>/processes}"
+                change="onProcessSelect"
+                class="sapUiSmallMarginBottom">
+                <core:Item key="{admin>process_id}" text="{admin>process_name}" />
+              </Select>
+
+              <Table
+                id="screensTable"
+                items="{admin>/screens}"
+                selectionChange="onScreenSelect">
+                <columns>
+                  <Column>
+                    <Text text="Screen ID" />
+                  </Column>
+                  <Column>
+                    <Text text="Sequence" />
+                  </Column>
+                  <Column>
+                    <Text text="Title" />
+                  </Column>
+                  <Column>
+                    <Text text="Type" />
+                  </Column>
+                  <Column>
+                    <Text text="Active" />
+                  </Column>
+                </columns>
+                <items>
+                  <ColumnListItem type="Active">
+                    <cells>
+                      <Text text="{admin>screen_id}" />
+                      <Text text="{admin>screen_sequence}" />
+                      <Text text="{admin>title}" />
+                      <Text text="{admin>screen_type}" />
+                      <Text text="{admin>active}" />
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </VBox>
+          </IconTabFilter>
+
+          <!-- Field Mapping Tab -->
+          <IconTabFilter
+            text="Field Mapping"
+            key="mapping"
+            icon="sap-icon://chain-link">
+            <VBox class="sapUiSmallMarginTop">
+              <Label text="Selected Screen:" />
+              <Text id="selectedScreenText" text="None" class="sapUiSmallMarginBottom" />
+
+              <Table
+                id="mappingTable"
+                items="{admin>/mappings}">
+                <columns>
+                  <Column>
+                    <Text text="Field" />
+                  </Column>
+                  <Column>
+                    <Text text="Sequence" />
+                  </Column>
+                  <Column>
+                    <Text text="Mandatory" />
+                  </Column>
+                  <Column>
+                    <Text text="Active" />
+                  </Column>
+                  <Column>
+                    <Text text="Actions" />
+                  </Column>
+                </columns>
+                <items>
+                  <ColumnListItem>
+                    <cells>
+                      <Text text="{admin>label}" />
+                      <Text text="{admin>sequence}" />
+                      <Text text="{admin>mandatory}" />
+                      <Text text="{admin>active}" />
+                      <Button
+                        text="Remove"
+                        type="Reject"
+                        press="onRemoveField" />
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+
+              <Button
+                text="Add Field to Screen"
+                type="Emphasized"
+                press="onAddFieldToScreen"
+                class="sapUiSmallMarginTop" />
+            </VBox>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+
+    <!-- Function Bar -->
+    <footer>
+      <Toolbar class="rfFunctionBar">
+        <Button text="F3 Back" class="rfFunctionKey" press="onNavBack" />
+        <ToolbarSpacer />
+        <Button text="F8 Exit" class="rfFunctionKey" press="onNavBack" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>
