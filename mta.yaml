@@ -41,14 +41,11 @@ modules:
           backend-url: ~{backend-url}
 
 resources:
-  # PostgreSQL Database
+  # PostgreSQL Database (Existing Service Instance)
   - name: rf-postgres-db
-    type: postgresql
+    type: org.cloudfoundry.existing-service
     parameters:
-      service: postgresql-db
-      service-plan: standard
-    properties:
-      database-name: rf_platform
+      service-name: postgresql-db
 
   # SAP Destination Service
   - name: rf-destination
