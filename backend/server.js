@@ -4,7 +4,6 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const session = require('express-session');
 const bodyParser = require('body-parser');
-const xsenv = require('@sap/xsenv');
 require('dotenv').config();
 
 const app = express();
