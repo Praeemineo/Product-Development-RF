@@ -1,0 +1,66 @@
+<mvc:View
+  controllerName="com.rfplatform.inventory.controller.Menu"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout">
+  
+  <Page
+    title="RF Menu"
+    showNavButton="false">
+    
+    <customHeader>
+      <Bar class="rfScreenHeader">
+        <contentLeft>
+          <HBox class="sapLogo">
+            <Text text="SAP" />
+          </HBox>
+        </contentLeft>
+        <contentMiddle>
+          <Title text="RF Menu" level="H2" />
+        </contentMiddle>
+        <contentRight>
+          <Text text="{session>/user/username}" class="sapUiTinyMarginEnd" />
+        </contentRight>
+      </Bar>
+    </customHeader>
+
+    <content>
+      <l:VerticalLayout
+        width="100%"
+        class="sapUiContentPadding rfScreenContainer">
+        
+        <!-- Transaction List -->
+        <List
+          id="transactionList"
+          items="{/processes}"
+          mode="SingleSelectMaster"
+          selectionChange="onTransactionSelect">
+          <StandardListItem
+            title="{process_name}"
+            description="Movement Type: {movement_type}"
+            type="Active"
+            icon="sap-icon://inventory" />
+        </List>
+
+        <!-- Admin Button (only for admin users) -->
+        <Button
+          text="Configuration Admin"
+          icon="sap-icon://settings"
+          type="Emphasized"
+          press="onAdminPress"
+          visible="{= ${session>/user/role} === 'ADMIN' }"
+          class="sapUiMediumMarginTop" />
+      </l:VerticalLayout>
+    </content>
+
+    <!-- Function Bar -->
+    <footer>
+      <Toolbar class="rfFunctionBar">
+        <Button text="F2 Clear" class="rfFunctionKey" press="onClear" />
+        <Button text="F4 Select" class="rfFunctionKey" press="onSelect" />
+        <ToolbarSpacer />
+        <Button text="F8 Logout" class="rfFunctionKey" press="onLogout" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>
