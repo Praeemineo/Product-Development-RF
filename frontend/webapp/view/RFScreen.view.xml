@@ -1,0 +1,56 @@
+<mvc:View
+  controllerName="com.rfplatform.inventory.controller.RFScreen"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout">
+  
+  <Page
+    id="rfScreenPage"
+    showNavButton="true"
+    navButtonPress="onNavBack">
+    
+    <customHeader>
+      <Bar class="rfScreenHeader">
+        <contentLeft>
+          <HBox class="sapLogo">
+            <Text text="SAP" />
+          </HBox>
+        </contentLeft>
+        <contentMiddle>
+          <Title id="screenTitle" text="" level="H2" />
+        </contentMiddle>
+        <contentRight>
+          <Text text="{screen>/screenId}" class="sapUiTinyMarginEnd" />
+        </contentRight>
+      </Bar>
+    </customHeader>
+
+    <content>
+      <l:VerticalLayout
+        id="screenContainer"
+        width="100%"
+        class="sapUiContentPadding rfScreenContainer">
+        <!-- Dynamic fields will be rendered here -->
+      </l:VerticalLayout>
+
+      <!-- Message Area -->
+      <MessageStrip
+        id="messageStrip"
+        visible="false"
+        showIcon="true"
+        class="sapUiSmallMargin" />
+    </content>
+
+    <!-- Function Bar -->
+    <footer>
+      <Toolbar class="rfFunctionBar">
+        <Button text="F2 Clear" class="rfFunctionKey" press="onClear" />
+        <Button text="F3 Back" class="rfFunctionKey" press="onNavBack" />
+        <Button text="F4 Next" class="rfFunctionKey" press="onNext" />
+        <Button text="F7 Scan" class="rfFunctionKey" press="onScan" />
+        <ToolbarSpacer />
+        <Button text="F8 Exit" class="rfFunctionKey" press="onExit" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>
