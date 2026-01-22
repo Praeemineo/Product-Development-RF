@@ -58,3 +58,7 @@ gen/
 server.log
 backend.log
 *.pid
+-e 
+# Environment files
+*.env
+*.env.*
